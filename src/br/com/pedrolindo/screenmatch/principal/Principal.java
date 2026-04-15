@@ -1,4 +1,4 @@
-package br.com.pedrolindo.screenmatch;
+package br.com.pedrolindo.screenmatch.principal;
 import br.com.pedrolindo.screenmatch.calculo.CalculadoraDeTempo;
 import br.com.pedrolindo.screenmatch.calculo.FiltroRecomendacao;
 import br.com.pedrolindo.screenmatch.modelos.Episodio;
@@ -6,13 +6,12 @@ import br.com.pedrolindo.screenmatch.modelos.Filme;
 import br.com.pedrolindo.screenmatch.modelos.Serie;
 import br.com.pedrolindo.screenmatch.modelos.Titulo;
 
+import java.util.ArrayList;
+
 
 public class Principal {
     public static void main(String[] args) {
-        Filme meuFilme = new Filme();
-
-        meuFilme.setNome("O poderoso chefão");
-        meuFilme.setAnoDeLancamento(1970);
+        Filme meuFilme = new Filme("O poderoso chefão", 1970);
         meuFilme.setDuracaoEmMinutos(180);
         System.out.println("Duração do filme: " +meuFilme.getDuracaoEmMinutos());
 
@@ -27,18 +26,14 @@ public class Principal {
         //meuFilme.totalDeAvaliacoes = 1;
         //System.out.println(meuFilme.pegaMedia());
 
-        Serie lost = new Serie();
-        lost.setNome("Lost");
-        lost.setAnoDeLancamento(2000);
+        Serie lost = new Serie("Lost", 2000);
         lost.exibeFichaTecnica();
         lost.setTemporadas(10);
         lost.setEpisodiosPorTemporada(10);
         lost.setMinutosPorEpisodio(50);
         System.out.println("Duração da Série: " + lost.getDuracaoEmMinutos());
 
-        Titulo outroFilme = new Filme();
-        outroFilme.setNome("Avatar");
-        outroFilme.setAnoDeLancamento(2023);
+        Filme outroFilme = new Filme("Avatar 2", 2023);
         outroFilme.setDuracaoEmMinutos(200);
 
 
@@ -56,6 +51,29 @@ public class Principal {
         episodio1.setSerie(lost);
         episodio1.setTotalVisualizacoes(300);
         filtro.fitlra(episodio1);
+
+        var filmeDoPaulo = new Filme("Dogville", 2003);
+        filmeDoPaulo.setDuracaoEmMinutos(200);
+        filmeDoPaulo.avalia(10);
+
+        ArrayList<Titulo> lista = new ArrayList<>();
+        lista.add(filmeDoPaulo);
+        lista.add(meuFilme);
+        lista.add(outroFilme);
+        lista.add(lost);
+        System.out.println("Tamanho da lista: "+ lista.size()+ " Filmes");
+        System.out.println("Primeiro filme: "+ lista.get(0).getNome());
+        System.out.println(lista);
+        System.out.println("toString do filme "+ lista.get(0).toString());
+
+
+
+
+
+
+
+
+
 
 
 
