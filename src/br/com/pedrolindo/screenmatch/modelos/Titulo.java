@@ -1,13 +1,25 @@
 package br.com.pedrolindo.screenmatch.modelos;
 
 import br.com.pedrolindo.screenmatch.calculo.Classificavel;
+import br.com.pedrolindo.screenmatch.modelo.exception.ErroDeAno;
 import com.google.gson.annotations.SerializedName;
 
 public class Titulo implements Classificavel, Comparable<Titulo> {
 
-    @SerializedName("Title") protected String nome;
-    @SerializedName("Year") private int anoDeLancamento;
+    protected String nome;
+    private int anoDeLancamento;
     private boolean incluidoNoPlano;
+
+    public Titulo(TitulosOMDB meuTituloOMDB) {
+        this.nome = meuTituloOMDB.title();
+
+        if (meuTituloOMDB.year().length() > 4) {
+            throw  new ErroDeAno("Erro na impressão do ano.");
+
+        }
+        this.anoDeLancamento = Integer.valueOf(meuTituloOMDB.year());
+        this.duracaoEmMinutos = Integer.valueOf(meuTituloOMDB.runtime().substring(0, 3));
+    }
 
     public double getSomaDasAvaliacoes() {
         return somaDasAvaliacoes;
@@ -81,6 +93,6 @@ public class Titulo implements Classificavel, Comparable<Titulo> {
 
     @Override
     public String toString() {
-        return nome + ", Data de Lançamento= " + anoDeLancamento;
+        return "Filme: "+ nome + ", Data de Lançamento= " + anoDeLancamento +", Duração em minutos: "+duracaoEmMinutos;
     }
 }

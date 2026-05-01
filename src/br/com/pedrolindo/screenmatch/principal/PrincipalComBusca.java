@@ -1,5 +1,6 @@
 package br.com.pedrolindo.screenmatch.principal;
 
+import br.com.pedrolindo.screenmatch.modelo.exception.ErroDeAno;
 import br.com.pedrolindo.screenmatch.modelos.Titulo;
 import br.com.pedrolindo.screenmatch.modelos.TitulosOMDB;
 import com.google.gson.FieldNamingPolicy;
@@ -19,26 +20,33 @@ public class PrincipalComBusca {
         Scanner scan = new Scanner(System.in);
         System.out.println("Digite um filme para busca");
         var leitura = scan.nextLine();
-        var endereco = "http://www.omdbapi.com/?t=" + leitura + "&apikey=86c02e1a";
-        HttpClient client = HttpClient.newHttpClient();
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(endereco))
-                .build();
-        HttpResponse<String> response = client
-                .send(request, HttpResponse.BodyHandlers.ofString());
-        String json = response.body();
-        System.out.println(json);
+        var endereco = "http://www.omdbapi.com/?t=" + leitura.replace(" ","+") + "&apikey=86c02e1a";
+
+        try{
+            HttpClient client = HttpClient.newHttpClient();
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(endereco))
+                    .build();
+            HttpResponse<String> response = client
+                    .send(request, HttpResponse.BodyHandlers.ofString());
+            String json = response.body();
+            System.out.println(json);
 
 
-        Gson gson = new GsonBuilder()
-                .setFieldNamingPolicy(FieldNamingPolicy.UPPER_CAMEL_CASE)
-                .create();
-        //Titulo meuTitulo = gson.fromJson(json, Titulo.class);
-        TitulosOMDB meuTituloOMDB = gson.fromJson(json, TitulosOMDB.class);
-        System.out.println(meuTituloOMDB);
+            Gson gson = new GsonBuilder()
+                    .setFieldNamingPolicy(FieldNamingPolicy.UPPER_CAMEL_CASE)
+                    .create();
+            //Titulo meuTitulo = gson.fromJson(json, Titulo.class);
+            TitulosOMDB meuTituloOMDB = gson.fromJson(json, TitulosOMDB.class);
+            System.out.println(meuTituloOMDB);
 
-
-
-
+            Titulo meuTitulo = new Titulo(meuTituloOMDB);
+            System.out.println("Titulo já convertido");
+            System.out.println(meuTitulo);
+        }catch (NumberFormatException e){
+            System.out.println("Aconteceu um erro: "+e.getMessage());
+        }catch (ErroDeAno e){
+            System.out.println(e.getMessage());
+        }
     }
 }
