@@ -93,6 +93,6 @@ public class Titulo implements Classificavel, Comparable<Titulo> {
 
     @Override
     public String toString() {
-        return "Filme: "+ nome + ", Data de Lançamento= " + anoDeLancamento +", Duração em minutos: "+duracaoEmMinutos;
+        return "(Filme: "+ nome + ", Data de Lançamento=" + anoDeLancamento +", Duração em minutos: "+duracaoEmMinutos+ ")";
     }
 }
